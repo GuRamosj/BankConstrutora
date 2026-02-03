@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bankconstrutora.com.br/sitemap.xml
