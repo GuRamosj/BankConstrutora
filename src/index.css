@@ -1,0 +1,514 @@
+/* 
+   DESIGN SYSTEM: INDUSTRIAL LUXURY
+   --------------------------------
+   Primary: #FFD700 (Safety Yellow - Refined)
+   Surface: #121212 (Deep Graphic Charcoal)
+   Surface Alt: #1E1E1E (Lighter Machine Gray)
+   Text: #F0F0F0 (White Smoke)
+   Text Muted: #A0A0A0 (Steel Gray)
+   Border: 1px solid rgba(255,255,255, 0.1)
+*/
+
+:root {
+  --color-primary: #FFD700;
+  --color-primary-hover: #E6C200;
+  --color-bg: #121212;
+  --color-surface: #1E1E1E;
+  --color-surface-glass: rgba(30, 30, 30, 0.85);
+  --color-text: #F0F0F0;
+  --color-text-muted: #A0A0A0;
+
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --transition-fast: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.btn,
+nav a {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* --- HEADER --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--border-subtle);
+  transition: transform 0.3s ease;
+}
+header.scrolled {
+    /* Styles for scrolled state handled by JS/React logic usually,
+       but CSS can handle the transition.
+       Original script set padding 0 via inline style. We will do this in React. */
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  transition: padding 0.3s ease;
+}
+
+.logo {
+  height: 150px;
+  /* Increased further */
+  width: auto;
+  filter: brightness(0) invert(1);
+  transition: height 0.3s ease;
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+  margin-top: 4px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--color-primary);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* --- HERO --- */
+.hero {
+  position: relative;
+  height: 90vh;
+  /* Taller hero for impact */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("/assets/telhado.png"); /* Updated path for React public/assets */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  /* Parallax feel */
+}
+
+/* Scrim designed for readability + mood */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.95));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 20px;
+  margin-top: 60px;
+  /* Offset for header */
+}
+
+.hero h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  /* Responsive typography */
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+/* Allow h1 to look like h2 for Hero if we use H1 there */
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: #000;
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  /* Almost square */
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* --- SECTIONS GLOBAL --- */
+section {
+  padding: 100px 20px;
+}
+
+.container-narrow {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h2.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--color-text);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+h2.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--color-primary);
+  margin: 20px auto 0;
+}
+
+/* --- SERVICES (Cards) --- */
+.servicos {
+  background: var(--color-bg);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  filter: grayscale(80%);
+  /* Industrial feel */
+  transition: filter 0.3s ease;
+}
+
+.card:hover img {
+  filter: grayscale(0%);
+}
+
+.card-body {
+  padding: 30px;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.card p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* --- ABOUT --- */
+.sobre {
+  background: var(--color-surface);
+  border-top: var(--border-subtle);
+  border-bottom: var(--border-subtle);
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.sobre-text p {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sobre-text strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.sobre img {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: var(--border-subtle);
+}
+
+/* --- CONTACT --- */
+.contato {
+  background: var(--color-bg);
+  text-align: center;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  border: var(--border-subtle);
+}
+
+form input,
+form textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #333;
+  color: var(--color-text);
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* --- FOOTER --- */
+footer {
+  background: #000;
+  padding: 40px 0;
+  text-align: center;
+  border-top: var(--border-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.social {
+  margin-top: 20px;
+}
+
+.social a {
+  color: var(--color-text);
+  margin: 0 15px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--font-heading);
+}
+
+.social a:hover {
+  color: var(--color-primary);
+}
+
+/* --- WHATSAPP FLOAT --- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  /* Green glow */
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 101;
+}
+
+.mobile-menu-btn .bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-text);
+  transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2.5rem;
+  }
+
+  .logo {
+    height: 100px;
+    /* Mobile adjustment */
+  }
+
+  .sobre-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .header-inner {
+    padding: 15px;
+    flex-wrap: wrap;
+    /* Allow wrapping if needed */
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  nav {
+    display: none;
+    /* For simplicity in this iteration, or use a hamburger menu */
+  }
+
+  /* Mobile Nav (Simple version) */
+  nav.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--color-surface);
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}

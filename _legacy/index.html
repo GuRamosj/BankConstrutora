@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Construtora | Epecialista em Telhados</title>
+
+  <!-- Fonts: Oswald (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Especialistas em reformas de telhados, impermeabilização e manutenção predial. Soluções industriais e residenciais com qualidade Bank Construtora. Orçamento rápido via WhatsApp.">
+  <meta name="keywords"
+    content="reforma telhado, impermeabilização, manutenção predial, calhas, rufos, construção civil, engenharia, bank construtora">
+  <meta name="author" content="Bank Construtora">
+  <link rel="canonical" href="https://bankconstrutora.com.br/">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bankconstrutora.com.br/">
+  <meta property="og:title" content="Bank Construtora | Especialistas em Telhados e Impermeabilização">
+  <meta property="og:description"
+    content="Proteção absoluta para seu patrimônio. Especialistas em telhados, calhas e impermeabilização. Peça seu orçamento agora.">
+  <meta property="og:image" content="https://bankconstrutora.com.br/assets/telhado.png">
+
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!-- Favicon/Theme for premium feel -->
+  <meta name="theme-color" content="#121212">
+</head>
+
+<body class="industrial-theme">
+
+  <header>
+    <div class="container header-inner">
+      <img src="assets/logo_dark_sf_branco.png" alt="Bank Construtora" class="logo">
+
+      <button class="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav id="main-nav">
+        <a href="#home">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content fade-in-up">
+      <h1>Especialistas em Telhados e Impermeabilização</h1>
+      <p>Qualidade industrial e proteção absoluta para o seu patrimônio.</p>
+      <a href="https://wa.me/5511977728112?text=Olá!%20Gostaria%20de%20um%20orçamento." target="_blank"
+        rel="noopener noreferrer" class="btn">
+        Solicitar Orçamento
+      </a>
+    </div>
+  </section>
+
+  <section id="servicos" class="servicos section-fade">
+    <div class="container-narrow">
+      <h2 class="section-title">Nossos Serviços</h2>
+
+      <div class="cards">
+        <div class="card">
+          <img src="assets/telhado.png" alt="Exemplo de Telhado Residencial">
+          <div class="card-body">
+            <h3>Telhados e Coberturas</h3>
+            <p>Instalação técnica e manutenção de telhados com precisão de engenharia.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/manta_preta.png" alt="Aplicação de Manta Asfáltica">
+          <div class="card-body">
+            <h3>Impermeabilização</h3>
+            <p>Blindagem contra infiltrações utilizando materiais de alta performance.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/rufos_calhas.png" alt="Instalação de Calhas Metálicas">
+          <div class="card-body">
+            <h3>Calhas e Rufos</h3>
+            <p>Sistemas de drenagem eficientes, focados em durabilidade e vazão.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre section-fade">
+    <div class="container-narrow">
+      <h2 class="section-title">Sobre a Empresa</h2>
+
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <p>
+            A <strong>Bank Construtora</strong> redefine o padrão de manutenção predial. Especialistas em
+            impermeabilização e reformas estruturais, combinamos técnica apurada com materiais de ponta.
+          </p>
+          <p>
+            Nosso compromisso não é apenas consertar, é <strong>valorizar o ativo</strong>. Atendimento direto,
+            executivo e sem intermediários.
+          </p>
+        </div>
+
+        <img src="assets/logo_dark.png" alt="Bank Construtora Marca">
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato section-fade">
+    <div class="container-narrow">
+      <h2 class="section-title">Inicie Seu Projeto</h2>
+
+      <form id="formOrcamento">
+        <label for="nome" class="sr-only">Seu Nome</label>
+        <input type="text" id="nome" placeholder="Nome completo" required aria-label="Nome completo">
+
+        <label for="telefone" class="sr-only">Seu Telefone</label>
+        <input type="tel" id="telefone" placeholder="Telefone / WhatsApp" required aria-label="Telefone">
+
+        <label for="servico" class="sr-only">Serviço de Interesse</label>
+        <input type="text" id="servico" placeholder="Serviço de interesse (Ex: Telhado)" required aria-label="Serviço">
+
+        <label for="mensagem" class="sr-only">Detalhes do Projeto</label>
+        <textarea id="mensagem" placeholder="Descreva sua necessidade..." rows="4" aria-label="Mensagem"></textarea>
+
+        <button type="submit" class="btn">Solicitar via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container-narrow">
+      <p>© 2025 Bank Construtora | Manutenção e Impermeabilização.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/bankconstrutora/" target="_blank" rel="noopener noreferrer"
+          aria-label="Instagram">Instagram</a>
+        <a href="https://wa.me/5511977728112" target="_blank" rel="noopener noreferrer"
+          aria-label="WhatsApp">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511977728112?text=Olá!%20Gostaria%20de%20um%20orçamento." class="whatsapp-float"
+    target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <img src="assets/whatsapp-icon1.jpg" alt="" class="whatsapp-icon">
+  </a>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>
