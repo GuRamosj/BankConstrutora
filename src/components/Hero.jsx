@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Hero() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
         // Simple mount animation
-        setIsVisible(true);
+        const timer = setTimeout(() => setIsVisible(true), 50);
+        return () => clearTimeout(timer);
     }, []);
 
     return (
